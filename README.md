@@ -128,7 +128,9 @@ Mantra: "To write in code is to craft the
 ### ◈ Cloud & DevOps
 
 <div align="center">
-<img src="https://skillicons.dev/icons?i=aws,gcp,heroku,netlify,digitalocean,cloudflare,docker,nginx,linux,ubuntu,bash&perline=12&theme=dark" />
+<img src="https://skillicons.dev/icons?i=aws,gcp,heroku,netlify,cloudflare,docker,nginx,linux,ubuntu,bash&perline=12&theme=dark" />
+<br/><br/>
+<img src="https://img.shields.io/badge/DigitalOcean-0080FF?style=for-the-badge&logo=digitalocean&logoColor=white" alt="DigitalOcean" />
 </div>
 
 ### ◈ Tools & Platforms
