@@ -5,7 +5,7 @@
 
 <!-- TYPING ANIMATION -->
 <a href="https://github.com/Anonym0usWork1221">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=800&color=00FF88&center=true&vCenter=true&width=800&lines=To+write+in+code+is+to+craft+the+language+of+the+mind;Ethical+Hacker+%26+Reverse+Engineer;Full-Stack+Developer+%7C+Python+%7C+Django+%7C+React;Breaking+%26+Building+One+System+at+a+Time;BSCS+Student+%40+GCU+Lahore%2C+Pakistan;Founder+%40+DarkBytes+%7C+thedarkbytes.com" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=800&color=00FF88&center=true&vCenter=true&width=800&lines=To+write+in+code+is+to+craft+the+language+of+the+mind;Ethical+Hacker+%26+Reverse+Engineer;Full-Stack+Developer+%7C+Python+%7C+Django+%7C+React;Breaking+%26+Building+One+System+at+a+Time;BSCS+Student;Founder+%40+DarkBytes+%7C+thedarkbytes.com" alt="Typing SVG" />
 </a>
 
 <br/>
@@ -35,7 +35,7 @@
 Name        : Abdul Moez
 Alias       : Anonym0usWork1221
 Role        : Ethical Hacker · Rev Engineer · Dev
-Education   : BSCS — GCU Lahore, Pakistan
+Education   : BSCS
 Organization: DarkBytes (thedarkbytes.com)
 Telegram    : @RULEROFCODES
 Status      : Always learning. Always hacking.
@@ -57,7 +57,7 @@ Mantra: "To write in code is to craft the
 
 ## `> stats --live`
 
-<img src="https://github-readme-stats-forked-v1.vercel.app/api?username=Anonym0usWork1221&show_icons=true&theme=chartreuse-dark&bg_color=0d1117&title_color=00ff88&icon_color=00bfff&text_color=c9d1d9&border_color=00ff8830&rank_icon=github&include_all_commits=true&count_private=true" width="100%" />
+<img src="./cards/stats.svg" width="100%" alt="GitHub stats" />
 
 <img src="https://streak-stats.demolab.com?user=Anonym0usWork1221&theme=dark&background=0d1117&ring=00ff88&fire=ff6e6e&currStreakLabel=00bfff&sideLabels=00ff88&border=00ff8830&currStreakNum=ffffff&sideNums=ffffff&dates=888888" width="100%" />
 
@@ -97,9 +97,9 @@ Mantra: "To write in code is to craft the
 
 ## `> languages --top`
 
-<img src="https://github-readme-stats-forked-v1.vercel.app/api/top-langs/?username=Anonym0usWork1221&layout=donut&theme=chartreuse-dark&bg_color=0d1117&title_color=00ff88&text_color=c9d1d9&border_color=00ff8830&langs_count=10&size_weight=0.5&count_weight=0.5" height="290" />
+<img src="./cards/top-langs-donut.svg" height="290" alt="Most used languages" />
 &nbsp;&nbsp;
-<img src="https://github-readme-stats-forked-v1.vercel.app/api/top-langs/?username=Anonym0usWork1221&layout=compact&theme=chartreuse-dark&bg_color=0d1117&title_color=00ff88&text_color=c9d1d9&border_color=00ff8830&langs_count=10" height="290" />
+<img src="./cards/top-langs.svg" height="290" alt="Most used languages, as a list" />
 
 </div>
 
@@ -158,7 +158,7 @@ Mantra: "To write in code is to craft the
 
 ## `> git log --graph --all`
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Anonym0usWork1221&bg_color=0d1117&color=00ff88&line=00bfff&point=ffffff&area=true&hide_border=true&custom_title=Contribution%20Activity%20Graph" width="100%" />
+<img src="./cards/activity-graph.svg" width="100%" alt="Contribution activity graph" />
 
 </div>
 
@@ -193,16 +193,16 @@ Mantra: "To write in code is to craft the
 <div align="center">
 
 <a href="https://github.com/Anonym0usWork1221/Free-Proxies">
-  <img src="https://github-readme-stats-forked-v1.vercel.app/api/pin/?username=Anonym0usWork1221&repo=Free-Proxies&theme=chartreuse-dark&bg_color=0d1117&title_color=00ff88&icon_color=00bfff&text_color=c9d1d9&border_color=00ff8830&show_owner=false" />
+  <img src="./cards/pin-Free-Proxies.svg" alt="Free-Proxies" />
 </a>
 <a href="https://github.com/Anonym0usWork1221/C-Android-Memory-Tool">
-  <img src="https://github-readme-stats-forked-v1.vercel.app/api/pin/?username=Anonym0usWork1221&repo=C-Android-Memory-Tool&theme=chartreuse-dark&bg_color=0d1117&title_color=00ff88&icon_color=00bfff&text_color=c9d1d9&border_color=00ff8830&show_owner=false" />
+  <img src="./cards/pin-C-Android-Memory-Tool.svg" alt="C-Android-Memory-Tool" />
 </a>
 <a href="https://github.com/Anonym0usWork1221/android-memorytool">
-  <img src="https://github-readme-stats-forked-v1.vercel.app/api/pin/?username=Anonym0usWork1221&repo=android-memorytool&theme=chartreuse-dark&bg_color=0d1117&title_color=00ff88&icon_color=00bfff&text_color=c9d1d9&border_color=00ff8830&show_owner=false" />
+  <img src="./cards/pin-android-memorytool.svg" alt="android-memorytool" />
 </a>
 <a href="https://github.com/Anonym0usWork1221/GMapsScraper">
-  <img src="https://github-readme-stats-forked-v1.vercel.app/api/pin/?username=Anonym0usWork1221&repo=GMapsScraper&theme=chartreuse-dark&bg_color=0d1117&title_color=00ff88&icon_color=00bfff&text_color=c9d1d9&border_color=00ff8830&show_owner=false" />
+  <img src="./cards/pin-GMapsScraper.svg" alt="GMapsScraper" />
 </a>
 
 </div>
