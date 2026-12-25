@@ -1,0 +1,132 @@
+name: Generate Profile Cards
+
+# The stats, language, project and activity cards of the README as images in this repository, so that the page
+# does not depend on somebody else's server. A card that cannot be made keeps its last good image.
+on:
+  schedule:
+    - cron: "40 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stats
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=Anonym0usWork1221&show_icons=true&theme=chartreuse-dark&bg_color=0d1117&title_color=00ff88&text_color=c9d1d9&border_color=00ff8830&icon_color=00bfff&rank_icon=github&include_all_commits=true&count_private=true
+          path: cards/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: Languages, donut
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=Anonym0usWork1221&layout=donut&theme=chartreuse-dark&bg_color=0d1117&title_color=00ff88&text_color=c9d1d9&border_color=00ff8830&langs_count=10&size_weight=0.5&count_weight=0.5
+          path: cards/top-langs-donut.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: Languages, compact
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=Anonym0usWork1221&layout=compact&theme=chartreuse-dark&bg_color=0d1117&title_color=00ff88&text_color=c9d1d9&border_color=00ff8830&langs_count=10
+          path: cards/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: Free-Proxies
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: pin
+          options: username=Anonym0usWork1221&repo=Free-Proxies&theme=chartreuse-dark&bg_color=0d1117&title_color=00ff88&text_color=c9d1d9&border_color=00ff8830&icon_color=00bfff&show_owner=false
+          path: cards/pin-Free-Proxies.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: C-Android-Memory-Tool
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: pin
+          options: username=Anonym0usWork1221&repo=C-Android-Memory-Tool&theme=chartreuse-dark&bg_color=0d1117&title_color=00ff88&text_color=c9d1d9&border_color=00ff8830&icon_color=00bfff&show_owner=false
+          path: cards/pin-C-Android-Memory-Tool.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: android-memorytool
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: pin
+          options: username=Anonym0usWork1221&repo=android-memorytool&theme=chartreuse-dark&bg_color=0d1117&title_color=00ff88&text_color=c9d1d9&border_color=00ff8830&icon_color=00bfff&show_owner=false
+          path: cards/pin-android-memorytool.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: GMapsScraper
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: pin
+          options: username=Anonym0usWork1221&repo=GMapsScraper&theme=chartreuse-dark&bg_color=0d1117&title_color=00ff88&text_color=c9d1d9&border_color=00ff8830&icon_color=00bfff&show_owner=false
+          path: cards/pin-GMapsScraper.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cards-stats
+          path: cards/*.svg
+
+  graph:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Activity graph
+        uses: maurodesouza/github-readme-activity-graph-action@41685776c5425f878e6e8a927c60307a7841450b # v1.1.1
+        with:
+          username: Anonym0usWork1221
+          options: bg_color=0d1117&color=00ff88&line=00bfff&point=ffffff&area=true&hide_border=true&custom_title=Contribution%20Activity%20Graph
+          output_path: cards/activity-graph.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cards-graph
+          path: cards/activity-graph.svg
+          if-no-files-found: error
+
+  save:
+    needs: [cards, graph]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cards-*
+          path: new
+          merge-multiple: true
+
+      - name: Keep the good images, commit and push
+        run: |
+          mkdir -p cards
+          for f in $(find new -name '*.svg' 2>/dev/null); do
+            if grep -q '<svg' "$f" && ! grep -qiE 'something went wrong|rate limit|could not fetch' "$f"; then mv "$f" cards/; else echo "::warning::$f is not a card"; fi
+          done
+          git config user.name "GitHub Actions"
+          git config user.email "github-actions@github.com"
+          git add cards
+          git commit -m "chore: update profile cards" || exit 0
+          git pull --rebase
+          git push
